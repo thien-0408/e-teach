@@ -1,4 +1,4 @@
-name: Deploy Next.js to GitHub Pages
+name: Deploy Studyroom to GitHub Pages
 
 on:
   push:
@@ -14,20 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: read
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
-      - name: Configure GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - run: bun install --frozen-lockfile
       - run: bun run build
         env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          STUDYROOM_SHEET_URL: ${{ vars.STUDYROOM_SHEET_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: out
+          path: dist
 
   deploy:
     needs: build
@@ -39,6 +34,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

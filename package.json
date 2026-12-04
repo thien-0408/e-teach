@@ -2,14 +2,21 @@
   "name": "e-teach",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "bun@1.3.14",
   "scripts": {
-    "dev": "bun --bun next dev",
-    "build": "bun --bun next build"
+    "dev": "bun scripts/static-site.mjs dev",
+    "build": "bun scripts/static-site.mjs build",
+    "start": "bun scripts/static-site.mjs start",
+    "build:sheets": "bun scripts/static-site.mjs sheets",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "playwright test --config playwright.static.config.ts",
+    "screenshots:reference": "node scripts/capture-reference.mjs"
   },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
